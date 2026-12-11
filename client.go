@@ -61,6 +61,7 @@ import (
 	"github.com/kstenerud/yoloai/runtime"
 	_ "github.com/kstenerud/yoloai/runtime/apple"    // register backend
 	_ "github.com/kstenerud/yoloai/runtime/docker"   // register backend
+	_ "github.com/kstenerud/yoloai/runtime/floo"     // register backend
 	_ "github.com/kstenerud/yoloai/runtime/podman"   // register backend
 	_ "github.com/kstenerud/yoloai/runtime/seatbelt" // register backend
 	_ "github.com/kstenerud/yoloai/runtime/tart"     // register backend

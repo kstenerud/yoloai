@@ -25,6 +25,7 @@ var DaemonEnvVars = []string{
 	"DOCKER_HOST", "DOCKER_CONFIG", "DOCKER_CONTEXT",
 	"DOCKER_CERT_PATH", "DOCKER_TLS_VERIFY", "DOCKER_API_VERSION",
 	"CONTAINER_HOST", "XDG_RUNTIME_DIR", "HOME", "TMPDIR",
+	"FLOO_KEY", "FLOO_API_KEY",
 }
 
 // Probe reports the named backend's availability tier on this host (Absent /

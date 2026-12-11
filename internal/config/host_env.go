@@ -136,6 +136,15 @@ var daemonEnvAllowlist = []string{
 	"DOCKER_HOST", "DOCKER_CONFIG", "DOCKER_CONTEXT",
 	"DOCKER_CERT_PATH", "DOCKER_TLS_VERIFY", "DOCKER_API_VERSION",
 	"CONTAINER_HOST", "XDG_RUNTIME_DIR", "HOME", "TMPDIR",
+	"FLOO_KEY", "FLOO_API_KEY",
+}
+
+// flooBackendAllowlist: the Floo hosted-sandbox backend's API key and
+// its optional API URL / org overrides, mirroring the floo-sandbox
+// SDK's environment. The key is a credential: it goes only to Floo's
+// API as a bearer token, never into a sandbox.
+var flooBackendAllowlist = []string{
+	"FLOO_KEY", "FLOO_API_KEY", "FLOO_API_URL", "FLOO_ORG_ID",
 }
 
 // hostToolAllowlist: the minimal set for yoloAI's own host-side utility
@@ -247,6 +256,12 @@ func (h HostEnv) PassthroughEnv() []string {
 }
 
 // --- Map-returning accessors --------------------------------------------------
+
+// EnvForFlooBackend returns the curated Floo backend subset (API key
+// plus optional URL/org overrides), for the floo runtime backend.
+func (h HostEnv) EnvForFlooBackend() map[string]string {
+	return curatedMap(h.vars, flooBackendAllowlist)
+}
 
 // EnvForDaemonDiscovery returns the curated daemon-socket-discovery subset, for
 // the Docker SDK client config and Podman socket discovery, which index daemon
