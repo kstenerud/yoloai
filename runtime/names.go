@@ -23,4 +23,5 @@ const (
 	BackendSeatbelt   BackendType = "seatbelt"
 	BackendContainerd BackendType = "containerd"
 	BackendApple      BackendType = "apple" // Apple `container` — Linux OCI in per-container VMs (macOS 26+)
+	BackendFloo       BackendType = "floo"  // Floo hosted sandboxes — remote Linux sandboxes via the Floo API
 )

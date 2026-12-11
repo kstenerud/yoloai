@@ -131,7 +131,7 @@ https://github.com/user-attachments/assets/9d6740b4-a34e-4253-82ec-cb0e4c7a8bd9
 
 **Sandboxing**
 
-- Six backends: Docker, Podman, containerd (Kata), Apple Container, Tart, and Seatbelt. Runs on Linux, macOS, and Windows (WSL2).
+- Seven backends: Docker, Podman, containerd (Kata), Apple Container, Tart, Seatbelt, and Floo (hosted remote sandboxes). Runs on Linux, macOS, and Windows (WSL2).
 - Selectable isolation strength per sandbox, from runc through gVisor up to Kata VMs (QEMU or Firecracker).
 - Network policy per sandbox: open, allowlist, or none.
 - Minimal environment inside the sandbox. Anything from the host is an explicit opt-in (`--env`, `--dir`).
@@ -174,6 +174,7 @@ https://github.com/user-attachments/assets/9d6740b4-a34e-4253-82ec-cb0e4c7a8bd9
 | apple      | macOS (Apple Silicon)        | [Apple Container](https://github.com/apple/container) |
 | tart       | macOS (Apple Silicon)        | [Tart](https://github.com/cirruslabs/tart) (`brew install cirruslabs/cli/tart`) |
 | seatbelt   | macOS (any)                  | None (uses built-in `sandbox-exec`)                                |
+| floo       | Linux, macOS, Windows (WSL2) | [Floo](https://getfloo.com) API key in `FLOO_KEY` (remote sandbox; host bind mounts not supported yet) |
 
 **Note**: Tart provides a full macOS VM, enabling you to run simulators within the sandbox.
 
